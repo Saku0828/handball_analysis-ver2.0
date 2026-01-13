@@ -1,0 +1,60 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+.input-area {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 600px;
+  padding: 15px;
+  border: 1px solid #ccc;
+}
+
+.input-area h2 {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  grid-column: span 2;
+  padding: 10px;
+  background: #c00;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.scoreboard div {
+  border: 2px solid #333;
+  padding: 10px;
+  min-width: 120px;
+}
+
+.diff {
+  border-color: #c00;
+}
+
+.visual-area {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.heat-block canvas {
+  margin-right: 20px;
+  border: 2px solid #333;
+}

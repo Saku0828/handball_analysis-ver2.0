@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Handball xG Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>ハンドボール xG分析（2チーム比較）</h1>
+
+<div class="input-area">
+  <h2>シュート入力</h2>
+
+  <label>チーム
+    <select id="team">
+      <option value="0">チームA</option>
+      <option value="1">チームB</option>
+    </select>
+  </label>
+
+  <label>距離
+    <select id="distance">
+      <option value="1">6–7m</option>
+      <option value="2">7–9m</option>
+      <option value="3">9m以上</option>
+    </select>
+  </label>
+
+  <label>角度
+    <select id="angle">
+      <option value="1">右45°</option>
+      <option value="2">右30°</option>
+      <option value="3">正面右</option>
+      <option value="4">正面左</option>
+      <option value="5">左30°</option>
+      <option value="6">左45°</option>
+    </select>
+  </label>
+
+  <label>コース
+    <select id="course">
+      <option value="pull">引っ張り</option>
+      <option value="center">正面</option>
+      <option value="push">流し</option>
+    </select>
+  </label>
+
+  <label>フリー
+    <select id="free">
+      <option value="1">フリー</option>
+      <option value="0">DFあり</option>
+    </select>
+  </label>
+
+  <label>結果
+    <select id="goal">
+      <option value="1">ゴール</option>
+      <option value="0">ノーゴール</option>
+    </select>
+  </label>
+
+  <button onclick="addShot()">シュート追加</button>
+</div>
+
+<div class="scoreboard">
+  <div>
+    <h2>チームA</h2>
+    <p>得点: <span id="scoreA">0</span></p>
+    <p>xG: <span id="xgA">0.00</span></p>
+  </div>
+  <div>
+    <h2>チームB</h2>
+    <p>得点: <span id="scoreB">0</span></p>
+    <p>xG: <span id="xgB">0.00</span></p>
+  </div>
+  <div class="diff">
+    <h2>xG差</h2>
+    <p id="xgDiff">0.00</p>
+  </div>
+</div>
+
+<div class="visual-area">
+
+  <div class="heat-block">
+    <h3>シュート本数ヒートマップ</h3>
+    <canvas id="heatCountA" width="500" height="420"></canvas>
+    <canvas id="heatCountB" width="500" height="420"></canvas>
+  </div>
+
+  <div class="heat-block">
+    <h3>xGヒートマップ</h3>
+    <canvas id="heatXGA" width="500" height="420"></canvas>
+    <canvas id="heatXGB" width="500" height="420"></canvas>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
